@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("./partials/head") %>
+    <title>Blog</title>
+</head>
+<body>
+    <%- include("./partials/navbar") %>
+       <div class="container mt-4">
+           <h1 class="d-block mx-auto">
+            <%= FindBlog.title %>
+             </h1>
+             <img src="<%= FindBlog.coverImageURL %>" alt="blogImage" width="300px" height="200px" class="d-block mx-auto">
+             <pre class="mt-4 ">
+                 <%=FindBlog.body %>
+             </pre>
+       </div>
+       <div class="container">
+        <img src="<%=FindBlog.createdBy.profileImageURL%>" alt="" width="30px">
+        <%= FindBlog.createdBy.fullName %>
+       </div>
+       <div class="container mt-3">
+        <h3>Comments (<%=comments.length%>)</h3>
+         <% comments.forEach(comment => { %>
+              <div>
+                <img src="<%=comment.createdBy.profileImageURL%>" alt="" width="30px">
+                <%= comment.createdBy.fullName %>:<pre><%=comment.content %></pre>
+              </div>
+         <% }) %>
+       </div>
+       
+      <% if (locals.user) { %>
+        <div class="container mt-3">
+         <h5>Add comment</h5>
+         <form action="/blog/comment/<%=FindBlog._id%>" method="post">
+          <div class="mb-3">
+         <input type="text" class="form-control" name="content" id="password" placeholder="Enter your Comments">
+        </div>
+         <button type="submit" class="btn btn-primary btn-sm">Add</button>
+         </form>
+        </div>
+      <% } %>
+    <%- include("./partials/scripts") %>
+</body>
+</html>

@@ -10,9 +10,15 @@ router.get("/signup",(req,res)=>{
 
 router.post('/signin',async (req,res)=>{
     const {email,password}=req.body;
-    const User=await user.matchPassword(email,password);
-    // console.log("user",User._doc)
-    res.redirect('/');
+    try {
+        const token=await user.matchPasswordAndGenerateToken(email,password);
+    console.log("token",token)
+    return res.cookie('token',token).redirect('/');
+    } catch (error) {
+        return res.render('signin',{
+            error:"Incorrect email or password"
+        })
+    }
 })
 
 router.post("/signup",async(req,res)=>{
@@ -25,7 +31,9 @@ router.post("/signup",async(req,res)=>{
     return res.redirect("/");
 })
 
-
+router.get("/logout",(req,res)=>{
+    res.clearCookie("token").redirect('/');
+})
 
 
 
